@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ college.name }}</title>
+    <style>
+        :root {
+            --bg-color: #f7f7f8;
+            --text-main: #202123;
+            --text-secondary: #6e6e80;
+            --accent: #10a37f;
+            --card-bg: #ffffff;
+            --border: #e5e5e5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        
+        header { background-color: var(--card-bg); border-bottom: 1px solid var(--border); padding: 20px 0; text-align: center; }
+        header a { text-decoration: none; color: var(--text-main); font-size: 24px; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        
+        .back-link { display: inline-block; margin-bottom: 20px; color: var(--text-secondary); text-decoration: none; font-weight: 600; }
+        .back-link:hover { color: var(--accent); }
+
+        .detail-card { background: var(--card-bg); padding: 40px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        
+        .city { font-size: 14px; text-transform: uppercase; color: var(--text-secondary); font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; }
+        h1 { font-size: 32px; margin-bottom: 20px; color: #1a1a1a; }
+        .direction-badge { display: inline-block; background-color: #e8f5e9; color: var(--accent); padding: 8px 16px; border-radius: 20px; font-weight: 600; margin-bottom: 30px; }
+        
+        .info-block { margin-bottom: 20px; }
+        .info-label { font-size: 14px; color: var(--text-secondary); font-weight: 600; margin-bottom: 4px; }
+        .info-value { font-size: 18px; color: var(--text-main); }
+        
+        .description { margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border); font-size: 18px; }
+        
+        .site-btn { display: inline-block; margin-top: 30px; padding: 14px 28px; background-color: var(--accent); color: white; text-decoration: none; border-radius: 8px; font-weight: bold; transition: background 0.2s; }
+        .site-btn:hover { background-color: #0d8a6a; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/">«После девятого»</a>
+    </header>
+
+    <div class="container">
+        <a href="/" class="back-link">← Назад к списку</a>
+        
+        <div class="detail-card">
+            <div class="city">{{ college.city }}</div>
+            <h1>{{ college.name }}</h1>
+            <div class="direction-badge">{{ college.direction }}</div>
+            
+            <div class="info-block">
+                <div class="info-label">Адрес:</div>
+                <div class="info-value">{{ college.address }}</div>
+            </div>
+            
+            <div class="info-block">
+                <div class="info-label">Официальный сайт:</div>
+                <div class="info-value">{{ college.site }}</div>
+            </div>
+            
+            <div class="description">
+                <div class="info-label" style="margin-bottom: 10px;">Описание:</div>
+                {{ college.desc }}
+            </div>
+
+            <a href="{{ college.site }}" target="_blank" class="site-btn">Перейти на сайт колледжа</a>
+
+
+
+
+        </div>
+    </div>
+
+</body>
+</html>
